@@ -1,0 +1,24 @@
+@font-face{font-family:SikepLora;font-style:italic;font-weight:400;src:url(./sikep-lora.woff) format("woff");font-display:swap}
+.sikep-type{position:relative;display:block;width:100%;line-height:0}
+.sikep-type img{display:block;width:100%;height:auto}
+.mp-welcome .mp-brand-word,.mp-splash .mp-brand-word{width:min(100%,338px);margin:0 auto 6px;padding:0}
+.mp-splash .mp-brand-word{width:min(95%,390px)}
+.mp-brand-subtitle,.mp-welcome .mp-brand-subtitle{font:italic 400 clamp(15px,4.35vw,18px)/1.35 SikepLora,Georgia,serif}
+.mp-brand-subtitle .sikep-office,.brand .sikep-header-office{display:flex;align-items:center;justify-content:center;gap:8px;font:italic 700 12px/1.3 Arial,sans-serif;color:#145782;letter-spacing:.04em;white-space:nowrap}
+.mp-brand-subtitle .sikep-office::before,.mp-brand-subtitle .sikep-office::after,.brand .sikep-header-office::before,.brand .sikep-header-office::after{content:"";inline-size:clamp(12px,4vw,32px);height:1px;background:#6490af;border-radius:1px}
+.brand .menata-header-word{width:min(205px,45vw);padding:0;margin:0 auto 2px;background:none;animation:none}
+.brand .menata-header-subtitle{display:block;text-align:center;font:italic 400 12px/1.25 SikepLora,Georgia,serif;text-transform:none;letter-spacing:0;white-space:normal;text-wrap:balance}
+.brand .menata-header-subtitle:before{display:none}
+.brand .sikep-header-office{font-size:10px;margin-top:3px}
+@media(max-width:600px){.brand .menata-header-word{width:min(160px,44vw)}.brand .menata-header-subtitle{font-size:10px}.brand .sikep-header-office{font-size:9px}}
+@media(prefers-reduced-motion:no-preference){
+@supports (mask-image:url("")) or (-webkit-mask-image:url("")){
+.sikep-type:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 39%,#228ace 47%,#8fdcff 50%,#279ccf 53%,transparent 61%) 100% 0/350% 100% no-repeat;-webkit-mask:url(./sikep-word.webp) center/contain no-repeat;mask:url(./sikep-word.webp) center/contain no-repeat;animation:sikepLight 8s .65s ease-in-out infinite}
+.mp-splash .sikep-type:after{animation-duration:5s;animation-delay:.78s}
+}
+.mp-splash .sikep-type{animation:sikepRise .5s .53s both}
+.brand:is(:hover,:active) .sikep-type,.mp-welcome .sikep-type:hover{animation:sikepHop .54s ease-out}
+}
+@keyframes sikepLight{0%{background-position:100% 0}19%,100%{background-position:0% 0}}
+@keyframes sikepRise{from{opacity:0;transform:translateY(9px)}70%{opacity:1;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@keyframes sikepHop{0%,100%{transform:none}35%{transform:translateY(-4px)}63%{transform:translateY(1px)}81%{transform:translateY(-1px)}}

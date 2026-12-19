@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id"><head>
+  <script data-sikep-version-startup="">window.__sikepVersionStartup=(async function checkVersionAtStartup(win, release2, isNewer, reloadUrl, timeoutMs = 1500) {
+  if (!release2?.id || !release2.sequence || win.performance?.getEntriesByType?.("navigation")?.[0]?.type === "back_forward") return false;
+  let timer, controller, cancel, stopped = false;
+  const stop = () => {
+    stopped = true;
+    cancel?.(null);
+    controller?.abort();
+  };
+  try {
+    controller = new win.AbortController();
+    const cancelled = new Promise((resolve) => {
+      cancel = resolve;
+      timer = win.setTimeout(stop, timeoutMs);
+    });
+    win.addEventListener("pagehide", stop, { once: true });
+    const url = new URL("./version.json", win.location.href);
+    url.searchParams.set("_", String(Date.now()));
+    const probe = (async () => {
+      const response = await win.fetch(url, { cache: "no-store", credentials: "same-origin", signal: controller.signal });
+      return response.ok ? response.json() : null;
+    })();
+    const next = await Promise.race([probe, cancelled]);
+    if (stopped || !isNewer(release2, next)) return false;
+    const target = reloadUrl(win.location.href, next.id);
+    if (target === win.location.href) return false;
+    win.location.replace(target);
+    return true;
+  } catch {
+    return false;
+  } finally {
+    if (timer !== void 0) win.clearTimeout(timer);
+    win.removeEventListener("pagehide", stop);
+  }
+})(window,{"id":"3eefe4dfa05635da50f33d5f4fbc0d3d691003af","sequence":80},(function newerRelease(current, next) {
+  return !!current?.id && typeof next?.id === "string" && /^[a-f0-9]{40}$/i.test(next.id) && next.id !== current.id && Number.isSafeInteger(next.sequence) && next.sequence > current.sequence;
+}),(function versionReloadUrl(href, releaseId) {
+  const url = new URL(href);
+  url.searchParams.set("_menata", String(releaseId).slice(0, 12));
+  return url.href;
+}));</script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>SIKEP BLORA — Sistem Informasi Kegiatan Pegawai | BPS Kabupaten Blora</title>
+<link rel="icon" type="image/png" sizes="64x64" href="./menata-favicon.png?v=sikep">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{font-family:Nunito,system-ui,sans-serif;color:#133b62;background:#eef6ff}
+*{box-sizing:border-box}html,body,#app{margin:0;width:100%;min-height:100%;height:100%;overflow:hidden}
+button{font:inherit;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+[hidden]{display:none!important}
+.mp-entry{position:relative;display:grid;place-items:center;height:100dvh;padding:22px;overflow:hidden;background:radial-gradient(circle at 50% 25%,#e8f8ff 0%,#f1f7ff 39%,#e6f1fd 100%)}
+.mp-entry:before,.mp-entry:after{content:"";position:absolute;border:1px solid #c6e4fb;border-radius:50%;width:440px;height:440px;pointer-events:none}
+.mp-entry:before{top:-260px;right:-190px}.mp-entry:after{bottom:-330px;left:-230px;width:590px;height:590px}
+.mp-splash{display:grid;place-items:center;position:absolute;inset:0;z-index:2;transition:opacity .24s,visibility .24s}
+.mp-splash.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.mp-splash-scene{width:min(92vw,460px);text-align:center;color:#133b62;--logo-size:clamp(84px,22vw,124px);--orbit:clamp(60px,19vw,100px)}
+.mp-splash-stage{height:clamp(174px,35vh,238px);position:relative}
+.mp-splash-stage:before{display:none}
+.mp-splash-logo{position:absolute;left:50%;top:50%;width:var(--logo-size);height:var(--logo-size);object-fit:contain;background:#fff;border:1px solid #d6e6f4;border-radius:19px;padding:8px;box-shadow:0 12px 30px #13599526;will-change:transform}
+.mp-splash-bps{animation:mp-bps-flight .9s linear both}
+.mp-splash-menata{animation:mp-menata-flight .9s linear both}
+.mp-splash-impact{position:absolute;left:50%;top:50%;width:36px;height:36px;border:3px solid #7db5e5;border-radius:50%;pointer-events:none;animation:mp-impact .32s .43s ease-out both}
+.mp-brand-word{font-family:Poppins,Arial,sans-serif;font-weight:900;font-style:italic;letter-spacing:-.065em;line-height:1.12;color:#123f69}
+.mp-splash-title{display:flex;justify-content:center;gap:.015em;font-size:clamp(43px,11vw,76px);margin:0 0 9px;padding:0 .14em .06em 0}
+.mp-splash-title>span{display:inline-block;padding-right:.045em;color:#123f69;animation:mp-letter-in .26s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(.65s + var(--letter)*.035s)}
+.mp-splash-title>span:nth-child(4),.mp-splash-title>span:last-child{color:#377da7}
+.mp-brand-subtitle{display:flex;align-items:center;justify-content:center;gap:10px;font-family:Nunito,Arial,sans-serif;font-size:clamp(12px,3.5vw,17px);font-weight:800;letter-spacing:.035em;line-height:1.4;color:#496b88;margin:0}
+.mp-brand-subtitle:before,.mp-brand-subtitle:after{content:"";width:clamp(12px,6vw,32px);height:2px;border-radius:2px;background:#91b8d4;flex-shrink:0}
+.mp-splash-subtitle{animation:mp-title-in .28s .85s ease-out both}
+.mp-welcome h1 .mp-welcome-kicker{display:block;font:700 12px/1.4 Nunito,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#63829b;margin-bottom:2px}
+.mp-welcome h1 .mp-brand-word{display:block;font-size:clamp(32px,8vw,43px);padding-right:.12em}
+.mp-welcome .mp-brand-subtitle{font-size:13px;margin:0 0 14px}
+@keyframes mp-letter-in{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+.mp-welcome{position:relative;z-index:1;width:min(100%,455px);padding:32px 33px 27px;border:1px solid #d4e7f7;border-radius:26px;background:#fff;box-shadow:0 24px 75px #175d941c;text-align:center;opacity:0;transform:translateY(22px) scale(.97);transition:opacity .26s,transform .26s}
+.mp-welcome.is-visible{opacity:1;transform:translateY(0) scale(1)}
+.mp-logo{display:block;width:148px;height:138px;object-fit:contain;margin:0 auto 12px;padding:0;background:#fff;border:0;border-radius:0}
+.mp-eyebrow{margin:0 0 9px;font-size:11px;letter-spacing:.11em;font-weight:900;color:#0e70b8}
+.mp-welcome h1{font-family:Poppins,Nunito,sans-serif;font-size:22px;line-height:1.45;letter-spacing:-.6px;margin:0 0 11px;color:#103d69}
+.mp-description{font-size:13px;line-height:1.65;color:#64819a;margin:0 0 24px}
+.mp-google{display:flex;justify-content:center;align-items:center;gap:10px;background:linear-gradient(110deg,#0969bb,#1484cd);color:#fff;width:100%;border:0;padding:14px 17px;border-radius:13px;font-weight:900;box-shadow:0 7px 19px #156fc32c;transition:transform .2s,box-shadow .2s}
+.mp-google:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 11px 26px #156fc33b}
+.mp-google:focus-visible{outline:3px solid #8ac8ff;outline-offset:3px}
+.mp-google img{width:21px;height:21px;background:white;padding:3px;border-radius:50%}
+.mp-error{min-height:18px;margin:13px 0 0;font-size:12px;font-weight:700;color:#bc414b}
+.mp-note{margin:9px 0 0;font-size:11px;color:#8296a9}
+.mp-frame-wrap{height:100dvh;width:100%}#mpFrame{width:100%;height:100%;border:0;display:block}
+/* One central collision, opposite horizontal exits, then a readable stationary pair. */
+@keyframes mp-bps-flight{
+ 0%{opacity:0;transform:translate(-50%,-50%) translateY(-70vh) rotate(-14deg) scale(.85);animation-timing-function:cubic-bezier(.25,.55,.55,1)}
+ 18%{opacity:1}
+ 48%{opacity:1;transform:translate(-50%,-50%) translateY(calc(0px - var(--logo-size)*.46)) rotate(0deg) scale(1);animation-timing-function:ease-out}
+ 56%{transform:translate(-50%,-50%) translateY(calc(0px - var(--logo-size)*.46)) rotate(-8deg) scale(.96);animation-timing-function:ease-out}
+ 100%{opacity:1;transform:translate(-50%,-50%) translateX(calc(0px - var(--orbit))) rotate(0deg) scale(1)}
+}
+@keyframes mp-menata-flight{
+ 0%{opacity:0;transform:translate(-50%,-50%) translateY(70vh) rotate(14deg) scale(.85);animation-timing-function:cubic-bezier(.25,.55,.55,1)}
+ 18%{opacity:1}
+ 48%{opacity:1;transform:translate(-50%,-50%) translateY(calc(var(--logo-size)*.46)) rotate(0deg) scale(1);animation-timing-function:ease-out}
+ 56%{transform:translate(-50%,-50%) translateY(calc(var(--logo-size)*.46)) rotate(8deg) scale(.96);animation-timing-function:ease-out}
+ 100%{opacity:1;transform:translate(-50%,-50%) translateX(var(--orbit)) rotate(0deg) scale(1)}
+}
+@keyframes mp-impact{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}20%{opacity:.65}100%{opacity:0;transform:translate(-50%,-50%) scale(4)}}
+@keyframes mp-title-in{from{opacity:0;transform:translateY(13px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.mp-welcome{padding:23px 20px}.mp-welcome h1{font-size:19px}.mp-logo{width:124px;height:116px}.mp-splash-logo{padding:6px;border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.mp-splash-logo,.mp-splash-title>span,.mp-splash-subtitle,.mp-splash-stage:before,.mp-splash-impact{animation:none}.mp-splash-bps{transform:translate(-50%,-50%) translate(calc(0px - var(--orbit)),0)}.mp-splash-menata{transform:translate(-50%,-50%) translate(var(--orbit),0)}.mp-splash-stage:before,.mp-splash-impact{display:none}.mp-welcome,.mp-splash{transition:none}}
+.mp-entry{overflow-x:hidden;overflow-y:auto;grid-template-columns:minmax(0,1fr)}.mp-brand-word,.mp-welcome h1 .mp-brand-word{font:700 clamp(26px,7vw,38px)/1.18 Georgia,serif;letter-spacing:.018em;color:#062e50;padding:0}.mp-splash-title{font-size:clamp(29px,8vw,55px)}.mp-splash-title>span:nth-child(n){color:#062e50}.mp-splash-title>span:nth-child(n+7){color:#186497}.mp-splash-title>span:nth-child(6){width:.24em}.mp-welcome h1{margin-bottom:5px}.mp-welcome h1 .mp-welcome-kicker{margin-bottom:6px}.mp-brand-subtitle,.mp-welcome .mp-brand-subtitle{display:block;font:600 clamp(12px,3.2vw,15px)/1.45 Poppins,Arial,sans-serif;letter-spacing:0;color:#254963;text-wrap:balance}.mp-brand-subtitle:before,.mp-brand-subtitle:after{display:none}.sikep-office{display:block;margin:7px auto 0;color:#156695;font:italic 700 12px/1.4 Arial,sans-serif;letter-spacing:.055em}.mp-logo{width:145px;height:145px}.mp-welcome{align-self:safe center;min-width:0}.mp-description{margin-bottom:16px}@media(max-height:680px){.mp-logo{height:94px;width:94px}.mp-entry{padding:12px}.mp-welcome{padding:18px}.mp-error:empty{display:none}}.mp-entry:before,.mp-entry:after{display:none}.mp-splash-scene{width:min(100%,460px)}.mp-splash-title{font-size:clamp(22px,7.1vw,52px)}.mp-error:empty{display:none}
+</style>  <script type="module" crossorigin src="./assets/BDS2DAdv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/DU7uoMec.css">
+  <link rel="stylesheet" href="./sikep-type55.css?v=3eefe4dfa056">
+</head>
+<body><main id="app"></main></body></html>
